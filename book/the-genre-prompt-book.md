@@ -2188,7 +2188,7 @@ The earlier chapters show how deterministic rules survive different game genres.
 
 *The Discipline That Transfers*
 
-Ten genres, one method. If you take nothing else from this book, take the pattern: read the repo, name the genre, lock the constraints, phase the work, test every gate, update the status file, and report the four-part output. The genres change what you build. They do not change how you build it.
+Across the genres, one method. Chapter 17 carries that method into worlds that persist across regions, schedules, weather, and time. If you take nothing else from this book, take the pattern: read the repo, name the genre, lock the constraints, phase the work, test every gate, update the status file, and report the four-part output. The genres change what you build. They do not change how you build it.
 
 The fighting game taught us that players feel one frame. The platformer taught us that physics is a promise. The shooter taught us that throughput is a design constraint. The tactics game taught us that previews must run the real formula. The racer taught us that ghosts are replays. The RTS taught us that desync detection is not optional. The deckbuilder taught us that seeds are contracts. The Metroidvania taught us that reachability is testable. The party game taught us that isolation is a feature. And Chapter 1 taught us that all of it begins with a deterministic fixed step and a CRC.
 
