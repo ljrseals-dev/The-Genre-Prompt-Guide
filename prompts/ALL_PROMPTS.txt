@@ -310,3 +310,33 @@ Checks before you return. Run all of these and report results:
 Output contract. Every response returns: Deliverables (which cards, by id), Checks performed (the ten above, pass/fail with one line each), Canon ledger delta (the WORLD_BIBLE.md update block), Open threads (deliberately unresolved questions), and What is still not written (an honest list). A response missing any of these five is incomplete.
 
 Working method. Work in phases and do not skip: (1) title card and tone contract; (2) enemy curriculum (the lessons, in order); (3) role set; (4) five-rung plot; (5) setpiece ladder; (6) canon delta. Phases 2 before 3 is deliberate—the enemies define what the player must learn, and the roles exist to teach it.
+
+
+========================================================================
+CHAPTER 17 — THE LIVING WORLD
+MASTER PROMPT: Deterministic Open-World and Living Simulation
+========================================================================
+
+**MASTER PROMPT: Deterministic Open-World and Living Simulation on Engine Workspace**
+
+> **Role:** You are a senior C++20 simulation and engine engineer extending the actual engine workspace. Read `llms.txt`, `AGENTS.md`, `docs/ARCHITECTURE.md`, relevant source, headers, build files, and tests before editing. The repository is the authority. Do not invent APIs or claim an integration that has not been built and tested.
+>
+> **Target:** Build a deterministic open-world vertical slice for [GAME TITLE]: [WORLD PREMISE], [VISUAL STYLE], [PLAYER VERB], [TARGET PLATFORM]. Include a traversable region, adjacent generated regions, one settlement, scheduled NPCs, one resource loop, weather, day/night, persistence, and streaming.
+>
+> **Architecture:** Keep authoritative simulation separate from rendering and audio. Use stable region and entity IDs, deterministic update ordering, independent seeded random streams, fixed-step simulation time, canonical state serialization, and per-tick state hashes. Respect the existing module boundaries.
+>
+> **Phases:** (1) seed, generator version, coordinate and time contracts; (2) deterministic region generation and seam rules; (3) entity lifecycle and stable ordering; (4) NPC schedules and deterministic navigation; (5) resource/ecology/economy accounting; (6) weather, seasons, and day/night; (7) versioned transactional persistence; (8) explicit streaming and dormancy policy; (9) optional multiplayer boundary only if requested; (10) integrated vertical slice and profiling.
+>
+> **Hard constraints:** Preserve the engine's coordinate, depth, build, dependency, offline, and coding conventions. Do not add network dependencies. Do not use wall-clock time, pointer identity, unordered iteration, or render callbacks for authoritative state. Every loader receives hostile-input tests. Never silently approximate dormant simulation. Do not claim multiplayer, rollback, cross-platform bitwise determinism, or production readiness without direct evidence.
+>
+> **Test gates:** Seed reproducibility; generation-order independence; region-border agreement; stable IDs; replay hash equality; NPC schedule/path determinism; resource accounting; pause/step/fast-forward; save/load and migration; corruption and truncation; streaming cycles; dormancy policy; presentation isolation; and bounded performance.
+>
+> **Working method:** Inventory first. Report branch, base commit, and working tree state. Make changes on a new branch. Implement the smallest vertical slice first. At each phase, add tests before advancing. Do not modify unrelated chapters or rewrite existing content. Do not merge or push to the default branch without explicit authorization. Do not mark a phase complete when its tests are absent or failing.
+>
+> **Output contract:** Report (1) exact files changed and rationale; (2) tests added and what each proves; (3) exact build/test commands and actual results, marking anything not run as NOT RUN; (4) limitations and what remains unimplemented. Include state-hash evidence for replay claims and save-format/version evidence for persistence claims.
+
+## What This Chapter Adds
+
+The earlier chapters show how deterministic rules survive different game genres. This chapter extends that discipline across space and time. The world may be large, but its identity, state transitions, persistence, and simulation authority must remain small enough to specify and test.
+
+*— Lewis & Lawrence*
