@@ -42,6 +42,22 @@ The world is partitioned into stable regions or cells with explicit identifiers.
 
 **Phase 10: Vertical-slice integration and profiling.** Integrate traversal, one settlement, a small NPC population, one resource loop, weather, persistence, and region streaming. Profile worst-case deterministic workloads and expose counters for active regions, entities, simulation time, save size, and streaming transitions. Acceptance: the slice completes a documented soak/replay test with stable state hashes and no unbounded growth.
 
+## Phase Anomalies — Controlled Reality Discontinuities
+
+A phase anomaly is a bounded, rule-governed discontinuity in the world's normal spatial, temporal, or physical behavior. It may expose a folded route, overlap two region states, distort local time, displace an object, or reveal an echo of an earlier world state. It is not permission for arbitrary teleportation, nondeterministic physics, or untraceable changes to saved data.
+
+**Define the anomaly contract before adding effects.** Every anomaly type must declare: a stable anomaly ID; type and schema version; affected region IDs and bounded world-space volume; activation tick and duration; deterministic seed key; permitted state transformations; prohibited transformations; severity and player warning; entry/exit rules; persistence policy; and a recovery destination or fallback. The same world seed, generator version, anomaly definition, and input log must reproduce the same anomaly schedule and authoritative outcome.
+
+**Use an explicit lifecycle.** Model each anomaly as dormant → detected → previewed → awaiting_confirmation → active → resolving → resolved, with cancelled and expired terminal alternatives. Invalid transitions are rejected. Detection and preview are read-only. Before a player-triggered transition that can permanently alter location, inventory, quest state, world timeline, or save data, present the destination, known costs, affected systems, and uncertainty. Require a distinct, logged confirmation input. The safe default is cancel or remain outside; a timeout never counts as consent. Reconfirmation is required if the preview's material terms change.
+
+**Keep simulation authoritative.** Drive anomaly timing from fixed simulation ticks, not wall-clock time. Use independent deterministic random streams keyed by world seed, anomaly ID, and subsystem. Resolve overlapping anomalies in a documented stable order. Define how physics, navigation, AI schedules, resource accounting, weather, and region streaming behave inside the affected volume. Rendering may add refraction, chromatic splitting, audio warping, and visual echoes, but presentation effects cannot change collision, damage, navigation, or persistence.
+
+**Protect continuity and saves.** Record confirmed transitions as versioned world events with source anomaly ID, confirmation tick, precondition hash, selected destination or transformation, and resulting state hash. Apply the transition transactionally: validate all preconditions, stage the complete change, commit once, and retain a recoverable prior state until the new state is verified. Duplicate confirmation events are idempotent; stale previews, invalid destinations, missing regions, incompatible schema versions, and interrupted writes fail closed. Never partially apply a phase shift.
+
+**Make uncertainty honest.** If an anomaly can produce several outcomes, show the range of known outcomes and mark unknown consequences as unknown. Do not promise exact results that the simulation cannot guarantee. A player may inspect, defer, or decline an anomaly. Accessibility settings must preserve the same authoritative rules while allowing warnings to be conveyed through text, audio, visual indicators, and configurable lead time.
+
+**Acceptance:** identical seeds and inputs reproduce anomaly IDs, schedules, previews, and state hashes; cancel leaves authoritative state unchanged; confirmation applies exactly one validated transition; duplicate confirmation does not duplicate effects; stale or altered previews require renewed confirmation; interruption recovers either the complete prior state or complete committed state; and disabling visual effects does not alter simulation outcomes.
+
 ## Genre-Specific Test Suite
 
 - **Seed reproducibility:** same seed and generator version, same canonical world digest.
@@ -56,6 +72,13 @@ The world is partitioned into stable regions or cells with explicit identifiers.
 - **Dormancy:** compare dormant advancement with the documented policy and verify no hidden wall-clock dependence.
 - **Presentation isolation:** changing render rate, camera, particle count, or audio output does not change authoritative hashes.
 - **Performance:** fixed workload budgets are measured and regressions are reported with exact commands and environment details.
+- **Anomaly determinism:** identical seed, anomaly schema, and input log reproduce IDs, schedules, transitions, and authoritative hashes.
+- **Confirmation safety:** preview is read-only; cancel and timeout leave state unchanged; only an explicit confirmation event can commit a player-triggered irreversible transition.
+- **Stale-preview defense:** changed costs, destination, affected volume, precondition hash, or schema invalidate the old confirmation and require a new preview.
+- **Atomic phase shift:** injected failures at each commit boundary recover the complete prior state or complete new state, never a partial transition.
+- **Idempotency:** duplicate confirmation events and replayed event IDs cannot apply a phase shift twice.
+- **Anomaly overlap:** simultaneous anomalies resolve in the documented stable order without load-order dependence.
+- **Presentation isolation:** visual/audio anomaly effects can be disabled or varied without changing collision, navigation, or authoritative hashes.
 
 ## Failure Modes and Determinism Traps
 
@@ -106,6 +129,8 @@ A beautiful landscape is not evidence of a living world. The evidence is repeata
 >
 > **Phases:** (1) seed, generator version, coordinate and time contracts; (2) deterministic region generation and seam rules; (3) entity lifecycle and stable ordering; (4) NPC schedules and deterministic navigation; (5) resource/ecology/economy accounting; (6) weather, seasons, and day/night; (7) versioned transactional persistence; (8) explicit streaming and dormancy policy; (9) optional multiplayer boundary only if requested; (10) integrated vertical slice and profiling.
 >
+>
+> **Phase anomalies:** If anomalies are in scope, define each as a versioned, bounded, deterministic world event with stable ID, seed key, affected volume, lifecycle, allowed transformations, recovery path, and persistence policy. Preview must be read-only. Any player-triggered irreversible transition requires a fresh explicit confirmation after displaying destination, known costs, affected systems, and uncertainties. Cancel and timeout are safe no-ops; changed preview terms invalidate prior confirmation. Commit atomically, log the confirmation event, make replay idempotent, and test interruption recovery. Cosmetic distortion must never affect authoritative state.
 > **Hard constraints:** Preserve the engine's coordinate, depth, build, dependency, offline, and coding conventions. Do not add network dependencies. Do not use wall-clock time, pointer identity, unordered iteration, or render callbacks for authoritative state. Every loader receives hostile-input tests. Never silently approximate dormant simulation. Do not claim multiplayer, rollback, cross-platform bitwise determinism, or production readiness without direct evidence.
 >
 > **Test gates:** Seed reproducibility; generation-order independence; region-border agreement; stable IDs; replay hash equality; NPC schedule/path determinism; resource accounting; pause/step/fast-forward; save/load and migration; corruption and truncation; streaming cycles; dormancy policy; presentation isolation; and bounded performance.
