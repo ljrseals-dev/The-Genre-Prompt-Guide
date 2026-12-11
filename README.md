@@ -13,7 +13,7 @@ A book of paste-ready engineering prompts for extending the [`ljrseals-dev/game-
 
 | Path | What it is |
 |---|---|
-| [`book/The-Genre-Prompt-Book.pdf`](book/The-Genre-Prompt-Book.pdf) | The typeset book (6x9 in, cover, chapter art, tables) |
+| [`book/The-Genre-Prompt-Book.pdf`](book/The-Genre-Prompt-Book.pdf) | Existing typeset book (6x9 in); PDF has not yet been regenerated for Chapter 17 |
 | [`book/the-genre-prompt-book.md`](book/the-genre-prompt-book.md) | Full text in Markdown, with chapter art |
 | [`book/the-genre-prompt-book.txt`](book/the-genre-prompt-book.txt) | Full text in plain text |
 | [`prompts/`](prompts/) | Every master prompt as its own file, plus `ALL_PROMPTS.txt` |
