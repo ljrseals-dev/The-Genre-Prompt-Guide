@@ -7,13 +7,13 @@
 By **Lewis James Seals Jr.** and **Lawrence James Seals**
 Published by **Lewis Seals Publishing L3C**
 
-A book of paste-ready engineering prompts for extending the [`ljrseals-dev/game-engine-docs`](https://github.com/ljrseals-dev/game-engine-docs) engine workspace into ten-plus game genres without giving up determinism, replayability, testability, or offline operation. Every chapter follows one skeleton: why this genre, architecture fit, phase-by-phase plan, genre-specific tests, failure modes and determinism traps, definition of done, and the prompt itself.
+A book of paste-ready engineering prompts for extending the [`ljrseals-dev/game-engine-docs`](https://github.com/ljrseals-dev/game-engine-docs) engine workspace into ten-plus game genres without giving up determinism, replayability, testability, or offline operation. The bonus Chapter 17 extends the method to deterministic open worlds, region streaming, NPC schedules, ecology, weather, persistent simulation, and deterministic phase anomalies with explicit player confirmation and transactional recovery. Every chapter follows one skeleton: why this genre, architecture fit, phase-by-phase plan, genre-specific tests, failure modes and determinism traps, definition of done, and the prompt itself.
 
 ## What is in this repo
 
 | Path | What it is |
 |---|---|
-| [`book/The-Genre-Prompt-Book.pdf`](book/The-Genre-Prompt-Book.pdf) | The typeset book (6x9 in, cover, chapter art, tables) |
+| [`book/The-Genre-Prompt-Book.pdf`](book/The-Genre-Prompt-Book.pdf) | Existing typeset book (6x9 in); PDF has not yet been regenerated for Chapter 17 |
 | [`book/the-genre-prompt-book.md`](book/the-genre-prompt-book.md) | Full text in Markdown, with chapter art |
 | [`book/the-genre-prompt-book.txt`](book/the-genre-prompt-book.txt) | Full text in plain text |
 | [`prompts/`](prompts/) | Every master prompt as its own file, plus `ALL_PROMPTS.txt` |
@@ -39,6 +39,7 @@ A book of paste-ready engineering prompts for extending the [`ljrseals-dev/game-
 | 14 | Arcade Architecture — The Complete Brain Dump | [prompt](prompts/chapter-14-arcade-architecture.md) |
 | 15 | Case Study — Overhead 2D Spy Hunter | [prompt](prompts/chapter-15-spy-hunter-case-study.md) |
 | 16 | The Narrative Engine — A Master Prompt for Roles, Plots, and Enemies | [prompt](prompts/chapter-16-the-narrative-engine.md) |
+| 17 | The Living World — Open-World, Sandbox, and Emergent Simulation Engineering | [prompt](prompts/chapter-17-the-living-world.md) |
 
 ## The method in one paragraph
 
