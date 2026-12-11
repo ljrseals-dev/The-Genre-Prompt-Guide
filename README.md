@@ -7,7 +7,7 @@
 By **Lewis James Seals Jr.** and **Lawrence James Seals**
 Published by **Lewis Seals Publishing L3C**
 
-A book of paste-ready engineering prompts for extending the [`ljrseals-dev/game-engine-docs`](https://github.com/ljrseals-dev/game-engine-docs) engine workspace into ten-plus game genres without giving up determinism, replayability, testability, or offline operation. The bonus Chapter 17 extends the method to deterministic open worlds, region streaming, NPC schedules, ecology, weather, and persistent simulation. Every chapter follows one skeleton: why this genre, architecture fit, phase-by-phase plan, genre-specific tests, failure modes and determinism traps, definition of done, and the prompt itself.
+A book of paste-ready engineering prompts for extending the [`ljrseals-dev/game-engine-docs`](https://github.com/ljrseals-dev/game-engine-docs) engine workspace into ten-plus game genres without giving up determinism, replayability, testability, or offline operation. The bonus Chapter 17 extends the method to deterministic open worlds, region streaming, NPC schedules, ecology, weather, persistent simulation, and deterministic phase anomalies with explicit player confirmation and transactional recovery. Every chapter follows one skeleton: why this genre, architecture fit, phase-by-phase plan, genre-specific tests, failure modes and determinism traps, definition of done, and the prompt itself.
 
 ## What is in this repo
 
